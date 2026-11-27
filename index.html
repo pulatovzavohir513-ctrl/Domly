@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f7f2" />
+  <meta name="description" content="Domly — современная платформа для поиска и размещения жилья в аренду." />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Domly — найди место, которое станет домом</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement"><span class="pulse"></span> Новые объявления каждый день <span class="announcement-dot">·</span> Аренда без лишней суеты</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Domly — главная"><span class="brand-mark">D</span><span>domly<span class="brand-period">.</span></span></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#catalog">Найти жильё</a><a href="#how">Как это работает</a><a href="#advantages">Преимущества</a><a class="mobile-only-link" href="#" id="mobileDashboard">Мои объявления</a><a class="mobile-only-link" href="#" id="mobileLogin">Войти / регистрация</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button favorite-nav" id="openFavorites" aria-label="Избранное">♡ <span class="nav-count" id="favoriteCount">0</span></button>
+      <button class="button button-ghost" id="loginButton">Войти</button>
+      <button class="button button-ghost dashboard-trigger" id="openDashboard">Мои объявления</button>
+      <button class="button button-dark" id="openListingTop">＋ Сдать жильё</button>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ПРОСТОЙ ПОИСК. ПРАВИЛЬНЫЙ ДОМ.</div>
+        <h1>Место, где<br><span>начинается</span> твоё.</h1>
+        <p class="hero-text">Находи квартиры и дома для жизни. Сравнивай условия, связывайся с владельцами и выбирай спокойно.</p>
+        <div class="hero-stats"><div><strong>6</strong><span>примеров жилья</span></div><i></i><div><strong>4</strong><span>удобных фильтра</span></div><i></i><div><strong>24/7</strong><span>поиск онлайн</span></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo"></div>
+        <div class="hero-note"><div class="note-icon">✦</div><div><strong>Твой следующий адрес</strong><span>может быть ближе, чем кажется</span></div></div>
+        <div class="hero-stamp">LIVE<br>BETTER.</div>
+      </div>
+      <div class="search-panel" role="search">
+        <label class="search-field"><span>ГДЕ ИЩЕМ?</span><div class="field-with-icon">⌖<input id="citySearch" type="text" placeholder="Город или район" value="Ташкент" /></div></label>
+        <label class="search-field"><span>ТИП НЕДВИЖИМОСТИ</span><select id="typeFilter"><option value="all">Любой тип</option><option value="Квартира">Квартира</option><option value="Дом">Дом</option><option value="Студия">Студия</option></select></label>
+        <label class="search-field"><span>МАКС. ЦЕНА / МЕС.</span><select id="priceFilter"><option value="all">Без ограничений</option><option value="3000000">До 3 млн сум</option><option value="5000000">До 5 млн сум</option><option value="8000000">До 8 млн сум</option><option value="12000000">До 12 млн сум</option></select></label>
+        <button class="button button-accent search-button" id="searchButton">Найти жильё <span>↗</span></button>
+      </div>
+    </section>
+
+    <section class="catalog section-wrap" id="catalog">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ПОДБОРКА ДЛЯ ТЕБЯ</div><h2>Найди своё <em>место.</em></h2></div><a href="#catalog" class="text-link" id="showAll">Все объявления <span>↗</span></a></div>
+      <div class="catalog-toolbar"><div class="result-count" id="resultCount">Подбираем варианты…</div><div class="toolbar-right"><label class="room-filter">Комнаты <select id="roomsFilter"><option value="all">Любое число</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label><button class="chip active" data-sort="recommended">Для тебя</button><button class="chip" data-sort="cheap">Сначала дешевле</button><button class="chip" data-sort="new">Сначала новые</button></div></div>
+      <div class="property-grid" id="propertyGrid"></div>
+      <div class="catalog-footnote" id="catalogFootnote">Показаны демонстрационные объявления. Перед просмотром уточняй актуальность, документы и условия у владельца.</div>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">⌕</div><h3>Пока ничего не найдено</h3><p>Измени фильтры или попробуй другой район.</p><button class="button button-dark" id="resetFilters">Сбросить фильтры</button></div>
+    </section>
+
+    <section class="feature-band section-wrap" id="advantages">
+      <div class="feature-intro"><div class="eyebrow light"><span class="eyebrow-line"></span> ПОЧЕМУ DOMLY</div><h2>Аренда должна<br>быть <em>понятной.</em></h2><p>Мы добавляем инструменты, которые помогают принимать решения увереннее — от сравнения до связи с владельцем.</p><a class="button button-light" href="#how">Как это работает <span>↗</span></a></div>
+      <div class="feature-cards">
+        <article class="feature-card"><span class="feature-number">01 / TRUST</span><div class="feature-icon">✓</div><h3>Больше прозрачности</h3><p>Понятные условия, контакт владельца и отзывы помогают оценить объявление.</p></article>
+        <article class="feature-card"><span class="feature-number">02 / COMPARE</span><div class="feature-icon">⇄</div><h3>Удобное сравнение</h3><p>Сравни до трёх вариантов по цене, площади, комнатам и дополнительным расходам.</p></article>
+        <article class="feature-card"><span class="feature-number">03 / TOTAL</span><div class="feature-icon">◈</div><h3>Полная стоимость</h3><p>Смотри аренду, депозит и коммунальные платежи отдельно — без неприятных сюрпризов.</p></article>
+        <article class="feature-card"><span class="feature-number">04 / MATCH</span><div class="feature-icon">✳</div><h3>Подбор по стилю жизни</h3><p>Выбирай важное: транспорт, рабочее место, парковка, питомцы и инфраструктура.</p></article>
+      </div>
+    </section>
+
+    <section class="how-section section-wrap" id="how"><div><div class="eyebrow"><span class="eyebrow-line"></span> БЕЗ ЛИШНИХ ШАГОВ</div><h2>От поиска<br>до <em>ключей.</em></h2></div><div class="steps"><div class="step"><span>01</span><div><h3>Найди подходящее</h3><p>Используй поиск и фильтры, чтобы быстро сузить выбор.</p></div></div><div class="step"><span>02</span><div><h3>Сравни и уточни</h3><p>Сохрани понравившиеся варианты и свяжись с владельцем.</p></div></div><div class="step"><span>03</span><div><h3>Договорись напрямую</h3><p>Обсуди просмотр, документы и условия аренды до оплаты.</p></div></div></div></section>
+
+    <section class="owner-cta section-wrap"><div class="owner-cta-inner"><div><div class="eyebrow light"><span class="eyebrow-line"></span> ДЛЯ ВЛАДЕЛЬЦЕВ</div><h2>Твоё жильё.<br><em>Новые возможности.</em></h2><p>Размести объявление, добавь фотографии и телефон для связи. Управляй публикациями из своего кабинета.</p><button class="button button-light" id="openListingBottom">Разместить квартиру <span>↗</span></button></div><div class="owner-illustration"><div class="mini-window"><div class="mini-window-top"><span></span><span></span><span></span></div><div class="mini-house"></div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-badge">● Объявление готово</div></div></div></div></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">D</span><span>domly<span class="brand-period">.</span></span></a><p>Хорошее место начинается с хорошего выбора.</p><span>© 2026 Domly. Концепт платформы · Демоданные.</span></footer>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop"></div>
+  <section class="modal hidden" id="listingModal" role="dialog" aria-modal="true" aria-labelledby="listingTitle"><button class="modal-close" data-close aria-label="Закрыть">×</button><div class="modal-kicker">КАБИНЕТ ВЛАДЕЛЬЦА</div><h2 id="listingTitle">Разместить <em>объявление.</em></h2><p class="modal-subtitle">Заполни основные данные. Объявление появится в каталоге этого демо-сайта.</p><form id="listingForm" class="modal-form"><div class="form-grid"><label>Название<input name="title" required maxlength="70" placeholder="Например, светлая квартира у метро" /></label><label>Город / район<input name="city" required value="Ташкент" /></label><label>Тип<select name="type"><option>Квартира</option><option>Дом</option><option>Студия</option></select></label><label>Цена в месяц (сум)<input name="price" type="number" min="100000" required placeholder="4500000" /></label><label>Комнат<input name="rooms" type="number" min="1" max="20" value="2" required /></label><label>Площадь (м²)<input name="area" type="number" min="10" value="65" required /></label><label>Депозит<select name="deposit"><option>1 месяц</option><option>Без депозита</option><option>Обсуждается</option></select></label><label>Коммунальные платежи<select name="utilities"><option>По счётчикам</option><option>Включены в цену</option><option>Частично включены</option><option>Обсуждаются</option></select></label><label class="full-field">Телефон для связи<input name="phone" type="tel" required placeholder="+998 90 123 45 67" /></label><label class="full-field photo-upload-field">Фотографии жилья<input name="photoFile" type="file" accept="image/*" multiple /><small>Можно выбрать до 4 фото. В демоверсии первое фото используется как обложка объявления.</small><span class="upload-preview" id="uploadPreview">Фото пока не выбраны</span></label><label class="full-field">Или ссылка на фото<input name="image" type="url" placeholder="https://… (необязательно)" /></label><label class="full-field">Описание<textarea name="description" rows="3" placeholder="Опиши состояние, мебель, условия, коммунальные платежи…"></textarea></label></div><label class="check-row"><input name="verified" type="checkbox" /> Я подтверждаю, что информация в объявлении актуальна</label><button class="button button-accent full-button" type="submit">Опубликовать объявление ↗</button><p class="fine-print">Демо-режим: данные сохраняются в этом браузере. Для настоящей публикации на всех устройствах нужен сервер и база данных.</p></form></section>
+
+  <section class="modal hidden" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle"><button class="modal-close" data-close aria-label="Закрыть">×</button><div class="modal-kicker">БРОНИРОВАНИЕ DOMLY</div><h2 id="paymentTitle">Выбери способ <em>оплаты.</em></h2><p class="modal-subtitle" id="paymentListingName">Запрос на просмотр или бронирование выбранного жилья.</p><div class="payment-options"><label class="payment-option"><input type="radio" name="payment" value="click" checked /><span class="payment-logo click-logo">CLICK</span><span><b>Click</b><small>Переход к оплате после подключения</small></span><span class="payment-radio"></span></label><label class="payment-option"><input type="radio" name="payment" value="payme" /><span class="payment-logo payme-logo">payme</span><span><b>Payme</b><small>Переход к оплате после подключения</small></span><span class="payment-radio"></span></label><label class="payment-option"><input type="radio" name="payment" value="transfer" /><span class="payment-logo transfer-logo">↗</span><span><b>Связаться с владельцем</b><small>Уточнить условия напрямую</small></span><span class="payment-radio"></span></label></div><button class="button button-accent full-button" id="paymentContinue">Продолжить</button><p class="fine-print">Это демонстрационный экран. Деньги не списываются. Не вводи здесь данные банковской карты. Реальные платежи требуют подключения официального платёжного провайдера и серверной проверки статуса платежа.</p></section>
+
+  <section class="modal hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><button class="modal-close" data-close aria-label="Закрыть">×</button><div class="modal-kicker">РАДЫ ТЕБЯ ВИДЕТЬ</div><h2 id="loginTitle">Добро пожаловать<br><em>в Domly.</em></h2><p class="modal-subtitle">Войди, чтобы сохранять квартиры и управлять своими объявлениями.</p><button class="google-button" id="googleLogin"><span class="google-g">G</span> Продолжить с Google</button><p class="fine-print">Кнопка Google станет рабочей после настройки Firebase Authentication и указания разрешённого домена.</p></section>
+
+  <section class="modal hidden compare-modal" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle"><button class="modal-close" data-close aria-label="Закрыть">×</button><div class="modal-kicker">УМНЫЙ ВЫБОР</div><h2 id="compareTitle">Сравнение <em>квартир.</em></h2><div id="compareContent"></div></section>
+
+  <section class="modal hidden details-modal" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle"><button class="modal-close" data-close aria-label="Закрыть">×</button><div id="detailsContent"></div></section>
+
+  <section class="modal hidden dashboard-modal" id="dashboardModal" role="dialog" aria-modal="true" aria-labelledby="dashboardTitle"><button class="modal-close" data-close aria-label="Закрыть">×</button><div class="modal-kicker">ПАНЕЛЬ ВЛАДЕЛЬЦА</div><h2 id="dashboardTitle">Мои <em>объявления.</em></h2><p class="modal-subtitle">Здесь можно управлять объявлениями, созданными в этом браузере.</p><div id="dashboardContent"></div><button class="button button-accent full-button" id="dashboardAdd">＋ Добавить новое объявление</button><p class="fine-print">Демо-режим: панель видна только на этом устройстве и в этом браузере. Для общего кабинета пользователей нужен сервер и авторизация.</p></section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
